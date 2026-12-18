@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b16">
+<title>PS4 UNLOCK 14.05</title>
+<style>
+:root{color-scheme:dark;--bg:#070b16;--panel:#101a2d;--blue:#168cff;--cyan:#39d8ff;--muted:#9aabc4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#123b70 0,transparent 48%),var(--bg);color:#f4f8ff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(760px,92%);margin:0 auto;padding:42px 0 60px}
+header{text-align:center;margin-bottom:28px}.mark{display:inline-grid;place-items:center;width:62px;height:62px;border:1px solid #287fc8;border-radius:18px;background:#0d2340;color:var(--cyan);font-size:28px;box-shadow:0 0 34px #168cff38}
+h1{font-size:clamp(28px,6vw,42px);letter-spacing:.08em;margin:14px 0 2px}h1 span{color:var(--cyan)}.sub{color:var(--muted);margin:0}
+.panel{background:linear-gradient(145deg,#13213a,#0d1526);border:1px solid #243b5d;border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 18px 50px #0005}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid #8a692c;color:#ffd27b;background:#49351355;padding:5px 10px;border-radius:999px}
+h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted)}label{display:block;font-size:13px;color:#b9c9df;margin:16px 0 7px}
+input{width:100%;padding:14px 15px;border-radius:12px;border:1px solid #355477;background:#080f1d;color:white;font:inherit;outline:none}input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #39d8ff20}
+button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#0879ed,#14b9e8);color:white;font-size:16px;font-weight:750;cursor:pointer}button:active{transform:scale(.99)}
+.status{margin-top:15px;padding:13px 14px;border-radius:12px;background:#261d12;border:1px solid #6b5129;color:#ffdc9b}
+.status strong{display:block;margin-bottom:3px}.steps{display:grid;gap:12px}.step{display:flex;gap:12px;align-items:flex-start}.num{flex:0 0 28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#123d68;color:#78d8ff;font-weight:700}
+footer{text-align:center;color:#71849f;font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="mark">PS</div>
+ <h1>PS4 <span>UNLOCK</span></h1>
+ <p class="sub">Forschungs-Dashboard · Firmware 14.05</p>
+</header>
+<section class="panel">
+ <div class="row"><h2>Systemprüfung</h2><span class="tag">Forschungsmodus</span></div>
+ <p class="muted">Trage die angezeigte Systemsoftware ein. Diese Seite liest deine Konsole nicht automatisch aus.</p>
+ <label for="firmware">Firmware-Version</label>
+ <input id="firmware" value="14.05" inputmode="decimal" aria-label="Firmware-Version">
+ <button id="check">Kompatibilität prüfen</button>
+ <div id="result" class="status" role="status"><strong>Kein Exploit geladen</strong>Für Firmware 14.05 steht hier kein bestätigter öffentlicher Jailbreak bereit. Diese Oberfläche führt keinen Jailbreak aus.</div>
+</section>
+<section class="panel">
+ <h2>Projektmodule</h2>
+ <div class="steps">
+  <div class="step"><span class="num">1</span><div><strong>Browser-Forschung</strong><div class="muted">Sichere Prüfung der Browser- und Web-APIs.</div></div></div>
+  <div class="step"><span class="num">2</span><div><strong>Exploit-Analyse</strong><div class="muted">Untersuchung öffentlich dokumentierter Schwachstellen – ohne ungeprüfte Payloads.</div></div></div>
+  <div class="step"><span class="num">3</span><div><strong>Homebrew-Status</strong><div class="muted">Wird ergänzt, sobald eine passende und verifizierte Methode verfügbar ist.</div></div></div>
+ </div>
+</section>
+<footer>Inoffizielles Community-Forschungsprojekt · Kein Sony-Produkt · Kein Jailbreak wird durch diese Seite ausgeführt.</footer>
+</main>
+<script>
+const input=document.getElementById('firmware'), result=document.getElementById('result');
+document.getElementById('check').addEventListener('click',()=>{
+ const v=input.value.trim();
+ if(!/^\d+(\.\d+)?$/.test(v)){result.innerHTML='<strong>Ungültige Eingabe</strong>Bitte gib eine Firmware-Version wie 14.05 ein.';return;}
+ if(v==='14.05'){result.innerHTML='<strong>Firmware 14.05 erkannt</strong>Kein bestätigter öffentlicher Jailbreak in diesem Dashboard verfügbar. Es wird nichts auf der Konsole verändert.';}
+ else{result.innerHTML='<strong>Version eingetragen: '+v.replace(/[&<>"']/g,'')+'</strong>Dies ist nur eine lokale Anzeige. Bitte prüfe die Kompatibilität anhand verlässlicher, aktueller Forschung.';}
+});
+</script>
+</body>
+</html>
