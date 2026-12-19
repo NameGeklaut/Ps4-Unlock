@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS4 Security Database</title>
+<style>
+body {
+  background:#101522;
+  color:white;
+  font-family:Arial,sans-serif;
+  padding:20px;
+}
+h1 {color:#1687ff;text-align:center}
+.panel {
+  background:#1c2940;
+  padding:18px;
+  border-radius:12px;
+  margin:15px auto;
+  max-width:650px;
+}
+input,select,button {
+  width:100%;
+  padding:12px;
+  margin:7px 0;
+  border:0;
+  border-radius:7px;
+  box-sizing:border-box;
+}
+button {
+  background:#1687ff;
+  color:white;
+  font-weight:bold;
+}
+.entry {
+  background:#263750;
+  padding:12px;
+  border-radius:8px;
+  margin:10px 0;
+}
+small {color:#aab8cc}
+</style>
+</head>
+<body>
+
+<h1>PS4 Security Database</h1>
+<p style="text-align:center">Firmware 14.05 Research Project</p>
+
+<div class="panel">
+<h2>Neuen Forschungsdatensatz anlegen</h2>
+
+<input id="name" placeholder="Name der Sicherheitslücke">
+
+<input id="firmware" placeholder="Betroffene Firmware">
+
+<select id="status">
+<option value="Unbestätigt">Unbestätigt</option>
+<option value="Dokumentiert">Öffentlich dokumentiert</option>
+<option value="Getestet">In Testumgebung getestet</option>
+</select>
+
+<input id="source" placeholder="Quelle / URL">
+
+<button onclick="addEntry()">Eintrag speichern</button>
+</div>
+
+<div class="panel">
+<h2>Forschungsdatenbank</h2>
+<div id="entries"></div>
+<button onclick="clearEntries()">Lokale Einträge löschen</button>
+<small>Einträge werden nur in diesem Browser gespeichert.</small>
+</div>
+
+<script>
+function safe(text) {
+  return String(text).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function addEntry() {
+  const name = document.getElementById("name").value.trim();
+  const firmware = document.getElementById("firmware").value.trim();
+  const status = document.getElementById("status").value;
+  const source = document.getElementById("source").value.trim();
+
+  if (!name || !firmware) {
+    alert("Name und Firmware fehlen.");
+    return;
+  }
+
+  const data = JSON.parse(localStorage.getItem("ps4DB") || "[]");
+  data.push({name, firmware, status, source});
+  localStorage.setItem("ps4DB", JSON.stringify(data));
+
+  document.getElementById("name").value = "";
+  document.getElementById("firmware").value = "";
+  document.getElementById("source").value = "";
+  render();
+}
+
+function render() {
+  const data = JSON.parse(localStorage.getItem("ps4DB") || "[]");
+  document.getElementById("entries").innerHTML =
+    data.length ? data.map(item =>
+      `<div class="entry">
+      <b>${safe(item.name)}</b><br>
+      Firmware: ${safe(item.firmware)}<br>
+      Status: ${safe(item.status)}<br>
+      Quelle: ${safe(item.source || "Keine angegeben")}
+      </div>`
+    ).join("") : "Noch keine Einträge vorhanden.";
+}
+
+function clearEntries() {
+  if (confirm("Alle lokalen Einträge löschen?")) {
+    localStorage.removeItem("ps4DB");
+    render();
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>
