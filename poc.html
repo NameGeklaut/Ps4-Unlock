@@ -129,25 +129,18 @@ function runTests() {
   }
 
   result.innerHTML =
-  
-result.innerHTML =
-  "<p>Firmware: " + fw + "</p>" +
-  "<p>Status: " +
-  (status === "documented"
-    ? "Öffentlich dokumentierte Forschung"
-    : status === "not-confirmed"
-    ? "Nicht öffentlich bestätigt"
-    : "Keine geprüften Daten vorhanden")
-  + "</p>" +
-  "<p>Kompatibilitätsprüfung: " +
-  (known ? "Datensatz gefunden" : "Kein Datensatz gefunden")
-  + "</p>";
-
+    "<p>Firmware: " + fw + "</p>" +
+    "<p>Status: " +
+    (status === "documented"
+      ? "Öffentlich dokumentierte Forschung"
+      : status === "not-confirmed"
+      ? "Nicht öffentlich bestätigt"
+      : "Keine geprüften Daten vorhanden")
+    + "</p>" +
+    "<p>Kompatibilitätsprüfung: " +
+    (known ? "Datensatz gefunden" : "Kein Datensatz gefunden")
+    + "</p>";
 
   environment.textContent =
     "PoC abgeschlossen. Keine Verbindung zur PS4 hergestellt.";
 }
-</script>
-
-</body>
-</html>
