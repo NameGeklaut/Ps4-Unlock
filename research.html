@@ -6,48 +6,154 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PS4 Exploit Research</title>
 <style>
+* { box-sizing: border-box; }
 body {
+  margin: 0;
+  padding: 22px;
   background: #101522;
-  color: white;
+  color: #fff;
   font-family: Arial, sans-serif;
-  text-align: center;
-  padding: 25px;
 }
+header { text-align: center; padding: 20px 0; }
+h1 { color: #1687ff; }
 .panel {
   background: #1c2940;
-  padding: 22px;
+  padding: 20px;
   border-radius: 14px;
-  max-width: 500px;
-  margin: 30px auto;
+  margin: 18px auto;
+  max-width: 600px;
+}
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 0;
+  border-radius: 7px;
+  background: #edf2f7;
+  color: #111;
 }
 button {
   background: #1687ff;
   color: white;
   border: 0;
-  padding: 13px 22px;
+  padding: 12px 18px;
   border-radius: 8px;
-  font-size: 16px;
+  margin-top: 8px;
+  cursor: pointer;
 }
-.status {
-  color: #ffd166;
-  margin-top: 20px;
-}
+.status { color: #ffd166; }
+small { color: #aab8cc; }
 </style>
 </head>
 <body>
+
+<header>
 <h1>PS4 Exploit Research</h1>
+<p>Eigene Forschungsumgebung</p>
+</header>
+
 <div class="panel">
-  <h2>PS4 Slim</h2>
-  <p>Firmware: <strong>14.05</strong></p>
-  <p>Projekt: Eigene Exploit-Forschung</p>
-  <button onclick="checkStatus()">Forschungsstatus prüfen</button>
-  <p class="status" id="status">Bereit für Tests</p>
+<h2>Firmware-Prüfung</h2>
+<input id="firmware" value="14.05" placeholder="Firmware eingeben">
+<button onclick="checkFirmware()">Firmware prüfen</button>
+<p id="firmwareResult" class="status">Bereit</p>
 </div>
+
+<div class="panel">
+<h2>Forschungsstatus</h2>
+<p id="researchStatus">Kein Exploit implementiert.</p>
+<button onclick="showStatus()">Status aktualisieren</button>
+</div>
+
+<div class="panel">
+<h2>Sicherheitslücken-Datenbank</h2>
+<p>Dokumentiere hier öffentlich bekannte und überprüfte Informationen.</p>
+<input id="vulnName" placeholder="Bezeichnung">
+<input id="vulnVersion" placeholder="Betroffene Firmware">
+<textarea id="vulnNotes" placeholder="Quelle und Beschreibung"></textarea>
+<button onclick="addVulnerability()">Eintrag speichern</button>
+<div id="vulnList"></div>
+</div>
+
+<div class="panel">
+<h2>Testprotokoll</h2>
+<textarea id="testNote" placeholder="Was wurde getestet?"></textarea>
+<button onclick="saveTest()">Test lokal speichern</button>
+<div id="testList"></div>
+<small>Die Einträge bleiben in diesem Browser gespeichert.</small>
+</div>
+
 <script>
-function checkStatus() {
-  document.getElementById("status").textContent =
-    "Forschungsumgebung aktiv – noch kein Exploit implementiert.";
+function checkFirmware() {
+  const value = document.getElementById("firmware").value.trim();
+  const result = document.getElementById("firmwareResult");
+
+  if (!/^\d+(\.\d+)*$/.test(value)) {
+    result.textContent = "Bitte eine gültige Versionsnummer eingeben.";
+    return;
+  }
+
+  result.textContent = "Firmware " + value +
+    " erkannt. Keine automatische Exploit-Kompatibilität bestätigt.";
 }
+
+function showStatus() {
+  document.getElementById("researchStatus").textContent =
+    "Forschungsumgebung aktiv. Noch kein funktionierender Exploit vorhanden.";
+}
+
+function addVulnerability() {
+  const name = document.getElementById("vulnName").value.trim();
+  const version = document.getElementById("vulnVersion").value.trim();
+  const notes = document.getElementById("vulnNotes").value.trim();
+
+  if (!name || !version || !notes) {
+    alert("Bitte alle Felder ausfüllen.");
+    return;
+  }
+
+  const entries = JSON.parse(localStorage.getItem("ps4Vulns") || "[]");
+  entries.push({name, version, notes});
+  localStorage.setItem("ps4Vulns", JSON.stringify(entries));
+  renderVulnerabilities();
+}
+
+function renderVulnerabilities() {
+  const entries = JSON.parse(localStorage.getItem("ps4Vulns") || "[]");
+  document.getElementById("vulnList").innerHTML = entries.map(e =>
+    "<p><b>" + escapeHTML(e.name) + "</b> – " +
+    escapeHTML(e.version) + "<br>" + escapeHTML(e.notes) + "</p>"
+  ).join("");
+}
+
+function saveTest() {
+  const note = document.getElementById("testNote").value.trim();
+  if (!note) return;
+
+  const tests = JSON.parse(localStorage.getItem("ps4Tests") || "[]");
+  tests.push(note);
+  localStorage.setItem("ps4Tests", JSON.stringify(tests));
+  renderTests();
+  document.getElementById("testNote").value = "";
+}
+
+function renderTests() {
+  const tests = JSON.parse(localStorage.getItem("ps4Tests") || "[]");
+  document.getElementById("testList").innerHTML = tests.map(t =>
+    "<p>• " + escapeHTML(t) + "</p>"
+  ).join("");
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#39;"
+  })[c]);
+}
+
+renderVulnerabilities();
+renderTests();
 </script>
+
 </body>
 </html>
