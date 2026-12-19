@@ -4,9 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PS4 Unlock 14.05</title>
+<title>PS4 Unlock 2.0</title>
+
 <style>
 * { box-sizing:border-box; }
+
 body {
   margin:0;
   padding:20px;
@@ -14,13 +16,20 @@ body {
   color:white;
   font-family:Arial,sans-serif;
 }
+
 nav {
   display:flex;
   flex-wrap:wrap;
   gap:12px;
+  justify-content:center;
   margin-bottom:25px;
 }
-a { color:#43a5ff; text-decoration:none; }
+
+nav a {
+  color:#43a5ff;
+  text-decoration:none;
+}
+
 .panel {
   max-width:550px;
   margin:15px auto;
@@ -29,14 +38,19 @@ a { color:#43a5ff; text-decoration:none; }
   border:1px solid #263d5e;
   border-radius:14px;
 }
-h1 { text-align:center; color:#42a5ff; }
-h2 { font-size:19px; }
+
+h1 {
+  text-align:center;
+  color:#42a5ff;
+}
+
 .version {
   text-align:center;
-  font-size:42px;
+  font-size:45px;
   color:#43a5ff;
   font-weight:bold;
 }
+
 input {
   width:100%;
   padding:14px;
@@ -46,6 +60,7 @@ input {
   border-radius:8px;
   margin:10px 0;
 }
+
 button {
   width:100%;
   padding:15px;
@@ -57,7 +72,9 @@ button {
   font-weight:bold;
   font-size:15px;
 }
+
 button:disabled { opacity:.5; }
+
 .terminal {
   background:#050a10;
   border:1px solid #25415e;
@@ -70,6 +87,7 @@ button:disabled { opacity:.5; }
   line-height:1.8;
   overflow-wrap:anywhere;
 }
+
 .bar {
   height:12px;
   background:#26364b;
@@ -77,45 +95,134 @@ button:disabled { opacity:.5; }
   overflow:hidden;
   margin:15px 0;
 }
+
 .fill {
   height:100%;
   width:0%;
   background:#1687ff;
   transition:width .4s;
 }
+
 #status {
   text-align:center;
   color:#43a5ff;
   margin:15px 0;
 }
+
 .small {
   text-align:center;
   color:#8da2bd;
   font-size:12px;
 }
+
+/* PS4 STARTBILDSCHIRM */
+
+#bootScreen {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:radial-gradient(
+    circle at center,
+    #0754a8,
+    #06152f 55%,
+    #020711
+  );
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.bootContent {
+  text-align:center;
+  animation:bootFade 2s ease;
+}
+
+.psLogo {
+  font-size:90px;
+  font-weight:bold;
+  letter-spacing:8px;
+  color:white;
+  text-shadow:0 0 30px #42a5ff;
+}
+
+.bootContent p {
+  letter-spacing:7px;
+  font-size:13px;
+}
+
+.bootLoader {
+  width:180px;
+  height:3px;
+  background:#24466e;
+  margin:35px auto 20px;
+  overflow:hidden;
+}
+
+.bootLoader:after {
+  content:"";
+  display:block;
+  height:100%;
+  width:40%;
+  background:white;
+  animation:bootLoad 1.5s infinite;
+}
+
+.bootContent small {
+  color:#b9dfff;
+  letter-spacing:3px;
+}
+
+@keyframes bootLoad {
+  from { transform:translateX(-100%); }
+  to { transform:translateX(300%); }
+}
+
+@keyframes bootFade {
+  from { opacity:0; transform:scale(.9); }
+  to { opacity:1; transform:scale(1); }
+}
 </style>
 </head>
+
 <body>
 
+<div id="bootScreen">
+  <div class="bootContent">
+    <div class="psLogo">PS4</div>
+    <p>PLAYSTATION 4</p>
+    <div class="bootLoader"></div>
+    <small>SYSTEM STARTET ...</small>
+  </div>
+</div>
+
 <nav>
-<a href="index.html">Startseite</a>
-<a href="research.html">Forschung</a>
-<a href="poc.html">PoC-Test</a>
-<a href="database.html">Datenbank</a>
+  <a href="index.html">Startseite</a>
+  <a href="research.html">Forschung</a>
+  <a href="poc.html">PoC-Test</a>
+  <a href="database.html">Datenbank</a>
 </nav>
 
 <h1>PS4 UNLOCK</h1>
 <p class="small">PLAYSTATION 4 SECURITY PROJECT</p>
 
 <div class="panel">
+
   <div class="version">14.05</div>
   <p class="small">FIRMWARE SIMULATOR</p>
+
   <h2>System configuration</h2>
+
   <input id="firmware" value="14.05"
   placeholder="Firmware eingeben">
 
   <button id="start" onclick="startDemo()">
     EXPLOIT INITIALISIEREN
+  </button>
+
+  <button onclick="openFullscreen()"
+  style="background:#34465e">
+    VOLLBILDMODUS
   </button>
 
   <div class="bar">
@@ -125,7 +232,7 @@ button:disabled { opacity:.5; }
   <div id="status">WARTET AUF START</div>
 
   <div class="terminal" id="terminal">
-    PS4 UNLOCK TERMINAL v1.0<br>
+    PS4 UNLOCK TERMINAL v2.0<br>
     System bereit.<br>
     Warte auf Initialisierung...
   </div>
@@ -134,24 +241,25 @@ button:disabled { opacity:.5; }
   style="background:#34465e">
     RESET SYSTEM
   </button>
+
 </div>
 
 <div class="panel">
-<h2>Systeminformationen</h2>
-<p>Konsole: PlayStation 4</p>
-<p>Firmware: <span id="fwInfo">14.05</span></p>
-<p>Modus: Browser-Simulation</p>
-<p>Hardwarezugriff: Nicht aktiv</p>
+  <h2>Systeminformationen</h2>
+  <p>Konsole: PlayStation 4</p>
+  <p>Firmware: <span id="fwInfo">14.05</span></p>
+  <p>Modus: Browser-Simulation</p>
+  <p>Hardwarezugriff: Nicht aktiv</p>
 </div>
 
 <p class="small">
-Demo-Simulation – führt keinen echten Jailbreak aus
-und verändert keine PS4-Systemdateien.
+Demo-Simulation – kein echter Jailbreak.
 </p>
 
 <script>
 let running = false;
 let timer = null;
+let bootTimer = null;
 
 const steps = [
   "Initialisiere Demo-Umgebung...",
@@ -181,14 +289,27 @@ function startDemo() {
   }
 
   running = true;
+  document.getElementById("start").disabled = true;
+  document.getElementById("fwInfo").textContent = fw;
+
+  document.getElementById("progress").style.width = "0%";
+
+  const boot = document.getElementById("bootScreen");
+  boot.style.display = "flex";
+
+  bootTimer = setTimeout(() => {
+    boot.style.display = "none";
+    startSimulation();
+  }, 2500);
+}
+
+function startSimulation() {
   let progress = 0;
   let step = 0;
 
-  document.getElementById("start").disabled = true;
   document.getElementById("terminal").innerHTML =
-    "PS4 UNLOCK TERMINAL v1.0<br>";
+    "PS4 UNLOCK TERMINAL v2.0<br>";
 
-  document.getElementById("fwInfo").textContent = fw;
   document.getElementById("status").textContent =
     "DEMO WIRD AUSGEFÜHRT...";
 
@@ -197,6 +318,9 @@ function startDemo() {
 
     document.getElementById("progress").style.width =
       progress + "%";
+
+    document.getElementById("status").textContent =
+      "FORTSCHRITT: " + progress + "%";
 
     if (progress % 15 === 5 && step < steps.length) {
       log(steps[step]);
@@ -207,7 +331,7 @@ function startDemo() {
       clearInterval(timer);
       running = false;
 
-      log("DEMO ERFOLGREICH BEENDET.");
+      log("SIMULATION ERFOLGREICH BEENDET.");
       log("Keine Verbindung zur PS4 hergestellt.");
 
       document.getElementById("status").textContent =
@@ -220,14 +344,27 @@ function startDemo() {
 
 function resetDemo() {
   clearInterval(timer);
+  clearTimeout(bootTimer);
+
   running = false;
 
+  document.getElementById("bootScreen").style.display = "none";
   document.getElementById("progress").style.width = "0%";
   document.getElementById("status").textContent =
     "WARTET AUF START";
+
   document.getElementById("terminal").innerHTML =
-    "PS4 UNLOCK TERMINAL v1.0<br>System bereit.";
+    "PS4 UNLOCK TERMINAL v2.0<br>System bereit.";
+
   document.getElementById("start").disabled = false;
+}
+
+function openFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.();
+  } else {
+    document.exitFullscreen?.();
+  }
 }
 </script>
 
