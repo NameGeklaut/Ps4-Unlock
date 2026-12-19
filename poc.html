@@ -5,6 +5,45 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PS4 14.05 Research PoC</title>
+  
+<div class="panel">
+<h2>Automatische Firmware-Auswertung</h2>
+
+<input id="autoFirmware" value="14.05"
+placeholder="Firmware-Version">
+
+<button onclick="analyzeFirmware()">
+Firmware analysieren
+</button>
+
+<div id="analysisResult"></div>
+</div>
+
+<script>
+function analyzeFirmware() {
+  const fw = document.getElementById("autoFirmware").value.trim();
+  const result = document.getElementById("analysisResult");
+
+  const documented = ["14.00", "14.02", "14.04"];
+
+  if (!/^\d+\.\d+$/.test(fw)) {
+    result.textContent = "Ungültige Versionsnummer.";
+    return;
+  }
+
+  if (documented.includes(fw)) {
+    result.textContent =
+      "Öffentliche Exploit-Forschung dokumentiert. Kein vollständiger Jailbreak garantiert.";
+  } else if (fw === "14.05") {
+    result.textContent =
+      "Firmware 14.05: Kein öffentlich bestätigter vollständiger Jailbreak.";
+  } else {
+    result.textContent =
+      "Keine geprüften Daten für diese Version vorhanden.";
+  }
+}
+</script>
+
 <style>
 body {
   <nav style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:15px;">
