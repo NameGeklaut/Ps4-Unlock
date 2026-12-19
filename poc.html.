@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS4 14.05 Research PoC</title>
+<style>
+body {
+  background:#101522;
+  color:white;
+  font-family:Arial,sans-serif;
+  padding:20px;
+}
+.panel {
+  background:#1c2940;
+  padding:20px;
+  margin:15px auto;
+  border-radius:12px;
+  max-width:550px;
+}
+input,button {
+  padding:12px;
+  border:0;
+  border-radius:7px;
+  margin:5px 0;
+}
+input { width:90%; }
+button {
+  background:#1687ff;
+  color:white;
+  cursor:pointer;
+}
+.result { line-height:1.8; }
+</style>
+</head>
+<body>
+
+<h1>PS4 Research PoC</h1>
+<p>Firmware-Kompatibilitätsprüfung</p>
+
+<div class="panel">
+<h2>Firmware eingeben</h2>
+<input id="fw" value="14.05">
+<button onclick="runTests()">Tests starten</button>
+<div id="result" class="result"></div>
+</div>
+
+<div class="panel">
+<h2>Testumgebung</h2>
+<p id="environment">Warte auf Test...</p>
+</div>
+
+<script>
+const knownData = {
+  "14.00": "documented",
+  "14.02": "documented",
+  "14.04": "documented",
+  "14.05": "not-confirmed"
+};
+
+function runTests() {
+  const fw = document.getElementById("fw").value.trim();
+  const result = document.getElementById("result");
+  const environment = document.getElementById("environment");
+
+  const valid = /^\d+\.\d+$/.test(fw);
+  const known = Object.hasOwn(knownData, fw);
+
+  let status = "unknown";
+
+  if (valid && known) status = knownData[fw];
+
+  let message = "";
+
+  if (!valid) {
+    message = "Ungültige Firmware-Eingabe.";
+  } else if (status === "documented") {
+    message = "Öffentlich dokumentierte Exploit-Unterstützung. Kein Hardwaretest.";
+  } else if (status === "not-confirmed") {
+    message = "Kein öffentlich bestätigter Exploit für diese Firmware.";
+  } else {
+    message = "Keine geprüften Kompatibilitätsdaten vorhanden.";
+  }
+
+  result.innerHTML =
+    "<p>✅ Eingabeprüfung: " + valid + "</p>" +
+    "<p>✅ Datenbankabfrage: " + known + "</p>" +
+    "<p>Firmware: " + fw + "</p>" +
+    "<p>Status: " + status + "</p>" +
+    "<p>" + message + "</p>";
+
+  environment.textContent =
+    "PoC abgeschlossen. Keine Verbindung zur PS4 hergestellt.";
+}
+</script>
+
+</body>
+</html>
