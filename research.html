@@ -77,6 +77,30 @@ small { color: #aab8cc; }
 
 <div class="panel">
 <h2>Testprotokoll</h2>
+<div class="panel">
+<h2>PS4 System-Test</h2>
+<p>Prüft die Funktionen unserer Forschungswebsite.</p>
+<button onclick="runSystemTest()">Systemtest starten</button>
+<div id="systemResults" class="status"></div>
+</div>
+
+<script>
+function runSystemTest() {
+  const results = [
+    ["JavaScript", typeof checkFirmware === "function"],
+    ["Firmware-Prüfung", typeof checkFirmware === "function"],
+    ["Testprotokoll", typeof saveTest === "function"],
+    ["Sicherheitsdatenbank", typeof addVulnerability === "function"],
+    ["Lokaler Speicher", typeof localStorage !== "undefined"]
+  ];
+
+  document.getElementById("systemResults").innerHTML =
+    results.map(([name, ok]) =>
+      "<p>" + (ok ? "✅ " : "❌ ") + name + "</p>"
+    ).join("");
+}
+</script>
+
 <textarea id="testNote" placeholder="Was wurde getestet?"></textarea>
 <button onclick="saveTest()">Test lokal speichern</button>
 <div id="testList"></div>
