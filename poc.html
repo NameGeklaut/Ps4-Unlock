@@ -4,368 +4,353 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PS4 Unlock 2.0</title>
+<title>PS4 Unlock 3.0</title>
 
 <style>
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  padding:20px;
-  background:#080d18;
-  color:white;
-  font-family:Arial,sans-serif;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#06142c;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
 }
-
-nav {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  justify-content:center;
-  margin-bottom:25px;
+nav{
+ display:flex;
+ gap:15px;
+ padding:15px;
+ flex-wrap:wrap;
+ background:#071020;
 }
-
-nav a {
-  color:#43a5ff;
-  text-decoration:none;
+nav a{color:#8acbff;text-decoration:none}
+#boot{
+ position:fixed;
+ inset:0;
+ z-index:20;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ background:radial-gradient(circle,#0878d9,#06142c 65%);
 }
-
-.panel {
-  max-width:550px;
-  margin:15px auto;
-  padding:22px;
-  background:#131e32;
-  border:1px solid #263d5e;
-  border-radius:14px;
+#boot h1{
+ font-size:90px;
+ letter-spacing:8px;
+ text-shadow:0 0 35px #65caff;
 }
-
-h1 {
-  text-align:center;
-  color:#42a5ff;
+#boot p{letter-spacing:6px}
+.loader{
+ width:180px;
+ height:3px;
+ background:#31557d;
+ overflow:hidden;
 }
-
-.version {
-  text-align:center;
-  font-size:45px;
-  color:#43a5ff;
-  font-weight:bold;
+.loader:after{
+ content:"";
+ display:block;
+ height:100%;
+ width:40%;
+ background:white;
+ animation:load 1s infinite;
 }
-
-input {
-  width:100%;
-  padding:14px;
-  background:#080d18;
-  color:white;
-  border:1px solid #345477;
-  border-radius:8px;
-  margin:10px 0;
+@keyframes load{
+ from{transform:translateX(-100%)}
+ to{transform:translateX(300%)}
 }
-
-button {
-  width:100%;
-  padding:15px;
-  margin-top:10px;
-  background:#087cff;
-  color:white;
-  border:0;
-  border-radius:8px;
-  font-weight:bold;
-  font-size:15px;
+#home{display:none}
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ padding:18px;
+ background:#071b39aa;
 }
-
-button:disabled { opacity:.5; }
-
-.terminal {
-  background:#050a10;
-  border:1px solid #25415e;
-  border-radius:8px;
-  padding:15px;
-  min-height:180px;
-  color:#42ed9b;
-  font-family:monospace;
-  font-size:12px;
-  line-height:1.8;
-  overflow-wrap:anywhere;
+.user{font-size:14px;color:#b9dfff}
+.hero{
+ padding:30px 20px;
+ text-align:center;
 }
-
-.bar {
-  height:12px;
-  background:#26364b;
-  border-radius:20px;
-  overflow:hidden;
-  margin:15px 0;
+.hero h1{font-size:32px}
+.tiles{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+ gap:14px;
+ padding:15px;
+ max-width:900px;
+ margin:auto;
 }
-
-.fill {
-  height:100%;
-  width:0%;
-  background:#1687ff;
-  transition:width .4s;
+.tile{
+ min-height:130px;
+ padding:18px 10px;
+ background:#123d70;
+ border:1px solid #347ec1;
+ border-radius:12px;
+ text-align:center;
+ cursor:pointer;
+ transition:.2s;
 }
-
-#status {
-  text-align:center;
-  color:#43a5ff;
-  margin:15px 0;
+.tile:active{transform:scale(.96)}
+.tile .emoji{font-size:38px;display:block;margin-bottom:12px}
+.tile:hover{background:#1764a5}
+.panel{
+ display:none;
+ max-width:650px;
+ margin:20px auto;
+ padding:22px;
+ background:#0c2343;
+ border:1px solid #24517f;
+ border-radius:12px;
 }
-
-.small {
-  text-align:center;
-  color:#8da2bd;
-  font-size:12px;
+button{
+ padding:13px;
+ border:0;
+ border-radius:7px;
+ background:#087cff;
+ color:white;
+ font-weight:bold;
+ margin:6px 0;
+ cursor:pointer;
 }
-
-/* PS4 STARTBILDSCHIRM */
-
-#bootScreen {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  background:radial-gradient(
-    circle at center,
-    #0754a8,
-    #06152f 55%,
-    #020711
-  );
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
+input{
+ width:100%;
+ padding:13px;
+ background:#06142c;
+ color:white;
+ border:1px solid #347ec1;
+ border-radius:7px;
 }
-
-.bootContent {
-  text-align:center;
-  animation:bootFade 2s ease;
+.terminal{
+ background:#020812;
+ color:#50e6a0;
+ padding:15px;
+ border-radius:8px;
+ font-family:monospace;
+ line-height:1.8;
+ min-height:130px;
+ overflow-wrap:anywhere;
 }
-
-.psLogo {
-  font-size:90px;
-  font-weight:bold;
-  letter-spacing:8px;
-  color:white;
-  text-shadow:0 0 30px #42a5ff;
+.bar{
+ height:12px;
+ background:#263c59;
+ border-radius:20px;
+ overflow:hidden;
+ margin:15px 0;
 }
-
-.bootContent p {
-  letter-spacing:7px;
-  font-size:13px;
+.fill{
+ height:100%;
+ width:0;
+ background:#159bff;
+ transition:width .3s;
 }
-
-.bootLoader {
-  width:180px;
-  height:3px;
-  background:#24466e;
-  margin:35px auto 20px;
-  overflow:hidden;
-}
-
-.bootLoader:after {
-  content:"";
-  display:block;
-  height:100%;
-  width:40%;
-  background:white;
-  animation:bootLoad 1.5s infinite;
-}
-
-.bootContent small {
-  color:#b9dfff;
-  letter-spacing:3px;
-}
-
-@keyframes bootLoad {
-  from { transform:translateX(-100%); }
-  to { transform:translateX(300%); }
-}
-
-@keyframes bootFade {
-  from { opacity:0; transform:scale(.9); }
-  to { opacity:1; transform:scale(1); }
-}
+.small{text-align:center;color:#8eb5dc;font-size:12px}
 </style>
 </head>
 
 <body>
 
-<div id="bootScreen">
-  <div class="bootContent">
-    <div class="psLogo">PS4</div>
-    <p>PLAYSTATION 4</p>
-    <div class="bootLoader"></div>
-    <small>SYSTEM STARTET ...</small>
-  </div>
+<div id="boot">
+ <h1>PS4</h1>
+ <p>PLAYSTATION 4</p>
+ <div class="loader"></div>
+ <p class="small">SYSTEM STARTET...</p>
 </div>
 
 <nav>
-  <a href="index.html">Startseite</a>
-  <a href="research.html">Forschung</a>
-  <a href="poc.html">PoC-Test</a>
-  <a href="database.html">Datenbank</a>
+ <a href="index.html">Startseite</a>
+ <a href="research.html">Forschung</a>
+ <a href="poc.html">PoC-Test</a>
+ <a href="database.html">Datenbank</a>
 </nav>
 
-<h1>PS4 UNLOCK</h1>
-<p class="small">PLAYSTATION 4 SECURITY PROJECT</p>
+<div id="home">
 
-<div class="panel">
+ <div class="topbar">
+  <span>◉ PS4 UNLOCK</span>
+  <span id="clock"></span>
+ </div>
 
-  <div class="version">14.05</div>
-  <p class="small">FIRMWARE SIMULATOR</p>
+ <div class="hero">
+  <div class="user">Benutzer 1 · Firmware 14.05</div>
+  <h1>Willkommen zurück</h1>
+  <p class="small">PLAYSTATION 4 HOME SCREEN</p>
+ </div>
 
-  <h2>System configuration</h2>
+ <div class="tiles">
 
-  <input id="firmware" value="14.05"
-  placeholder="Firmware eingeben">
-
-  <button id="start" onclick="startDemo()">
-    EXPLOIT INITIALISIEREN
-  </button>
-
-  <button onclick="openFullscreen()"
-  style="background:#34465e">
-    VOLLBILDMODUS
-  </button>
-
-  <div class="bar">
-    <div class="fill" id="progress"></div>
+  <div class="tile" onclick="openPanel('exploit')">
+   <span class="emoji">⚡</span>
+   Exploit Simulator
   </div>
 
-  <div id="status">WARTET AUF START</div>
+  <div class="tile" onclick="openPanel('browser')">
+   <span class="emoji">🌐</span>
+   Internetbrowser
+  </div>
 
+  <div class="tile" onclick="openPanel('settings')">
+   <span class="emoji">⚙️</span>
+   Einstellungen
+  </div>
+
+  <div class="tile" onclick="openPanel('research')">
+   <span class="emoji">🔬</span>
+   Forschung
+  </div>
+
+  <div class="tile" onclick="openPanel('system')">
+   <span class="emoji">🎮</span>
+   Systeminformationen
+  </div>
+
+  <div class="tile" onclick="openPanel('about')">
+   <span class="emoji">ℹ️</span>
+   Über PS4 Unlock
+  </div>
+
+ </div>
+
+ <div class="panel" id="exploit">
+  <h2>⚡ Exploit Simulator</h2>
+  <p>Firmware-Version</p>
+  <input id="firmware" value="14.05">
+  <button onclick="startDemo()">Simulation starten</button>
+  <div class="bar"><div class="fill" id="progress"></div></div>
+  <p id="status">Bereit</p>
   <div class="terminal" id="terminal">
-    PS4 UNLOCK TERMINAL v2.0<br>
-    System bereit.<br>
-    Warte auf Initialisierung...
+   PS4 UNLOCK TERMINAL 3.0<br>
+   Bereit für Simulation...
   </div>
+  <button onclick="resetDemo()">Zurücksetzen</button>
+ </div>
 
-  <button onclick="resetDemo()"
-  style="background:#34465e">
-    RESET SYSTEM
-  </button>
+ <div class="panel" id="browser">
+  <h2>🌐 Internetbrowser</h2>
+  <p>Öffentliche Forschungsseiten:</p>
+  <p><a href="https://www.psdevwiki.com/ps4/" target="_blank">PS4 Developer Wiki</a></p>
+  <p><a href="https://consolemods.org/" target="_blank">ConsoleMods</a></p>
+ </div>
 
-</div>
+ <div class="panel" id="settings">
+  <h2>⚙️ Einstellungen</h2>
+  <p>Firmware: 14.05</p>
+  <p>Konsole: PlayStation 4 Slim</p>
+  <button onclick="toggleSound()">Sound umschalten</button>
+  <button onclick="openFullscreen()">Vollbildmodus</button>
+ </div>
 
-<div class="panel">
-  <h2>Systeminformationen</h2>
-  <p>Konsole: PlayStation 4</p>
-  <p>Firmware: <span id="fwInfo">14.05</span></p>
+ <div class="panel" id="research">
+  <h2>🔬 Forschung</h2>
+  <p>PS4 Sicherheitsforschung</p>
+  <p>WebKit · Kernel · BD-J · Speicherverwaltung</p>
+  <p class="small">Nur dokumentierte Forschung. Keine echte Exploit-Ausführung.</p>
+ </div>
+
+ <div class="panel" id="system">
+  <h2>🎮 Systeminformationen</h2>
+  <p>Gerät: PS4 Slim</p>
+  <p>Firmware: 14.05</p>
   <p>Modus: Browser-Simulation</p>
   <p>Hardwarezugriff: Nicht aktiv</p>
+ </div>
+
+ <div class="panel" id="about">
+  <h2>ℹ️ PS4 Unlock 3.0</h2>
+  <p>Eigenes PS4-Forschungs-Dashboard.</p>
+  <p>Die Exploit-Funktion ist eine visuelle Simulation.</p>
+ </div>
+
+ <p class="small">PS4 UNLOCK 3.0 · RESEARCH PROJECT</p>
+
 </div>
 
-<p class="small">
-Demo-Simulation – kein echter Jailbreak.
-</p>
-
 <script>
-let running = false;
-let timer = null;
-let bootTimer = null;
+let running=false;
+let timer=null;
+let soundEnabled=true;
 
-const steps = [
-  "Initialisiere Demo-Umgebung...",
-  "Prüfe eingegebene Firmware...",
-  "Lade simulierte WebKit-Komponente...",
-  "Simuliere Speicherprüfung...",
-  "Simuliere Kernel-Analyse...",
-  "Prüfe Demo-Status...",
-  "Simulationsablauf abgeschlossen."
+const steps=[
+ "Initialisiere Demo-Umgebung...",
+ "Firmware 14.05 erkannt...",
+ "Simuliere WebKit-Prüfung...",
+ "Simuliere Speicheranalyse...",
+ "Simuliere Kernel-Analyse...",
+ "Prüfe Demo-Status...",
+ "Simulation abgeschlossen."
 ];
 
-function log(message) {
-  const terminal = document.getElementById("terminal");
-  terminal.innerHTML += "<br>&gt; " + message;
-  terminal.scrollTop = terminal.scrollHeight;
+function openPanel(id){
+ document.querySelectorAll(".panel").forEach(p=>p.style.display="none");
+ document.getElementById(id).style.display="block";
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
 
-function startDemo() {
-  if (running) return;
+function startDemo(){
+ if(running)return;
+ const fw=document.getElementById("firmware").value.trim();
+ if(!/^\d+\.\d+$/.test(fw)){
+  document.getElementById("status").textContent="Ungültige Firmware";
+  return;
+ }
 
-  const fw = document.getElementById("firmware").value.trim();
+ running=true;
+ let progress=0;
+ let step=0;
+ const terminal=document.getElementById("terminal");
+ terminal.innerHTML="PS4 UNLOCK TERMINAL 3.0<br>";
+ document.getElementById("status").textContent="Simulation läuft...";
 
-  if (!/^\d+\.\d+$/.test(fw)) {
-    document.getElementById("status").textContent =
-      "UNGÜLTIGE FIRMWARE";
-    return;
+ timer=setInterval(()=>{
+  progress+=5;
+  document.getElementById("progress").style.width=progress+"%";
+  document.getElementById("status").textContent="Fortschritt: "+progress+"%";
+
+  if(progress%15===5 && step<steps.length){
+   terminal.innerHTML+="<br>&gt; "+steps[step++];
   }
 
-  running = true;
-  document.getElementById("start").disabled = true;
-  document.getElementById("fwInfo").textContent = fw;
-
-  document.getElementById("progress").style.width = "0%";
-
-  const boot = document.getElementById("bootScreen");
-  boot.style.display = "flex";
-
-  bootTimer = setTimeout(() => {
-    boot.style.display = "none";
-    startSimulation();
-  }, 2500);
-}
-
-function startSimulation() {
-  let progress = 0;
-  let step = 0;
-
-  document.getElementById("terminal").innerHTML =
-    "PS4 UNLOCK TERMINAL v2.0<br>";
-
-  document.getElementById("status").textContent =
-    "DEMO WIRD AUSGEFÜHRT...";
-
-  timer = setInterval(() => {
-    progress += 5;
-
-    document.getElementById("progress").style.width =
-      progress + "%";
-
-    document.getElementById("status").textContent =
-      "FORTSCHRITT: " + progress + "%";
-
-    if (progress % 15 === 5 && step < steps.length) {
-      log(steps[step]);
-      step++;
-    }
-
-    if (progress >= 100) {
-      clearInterval(timer);
-      running = false;
-
-      log("SIMULATION ERFOLGREICH BEENDET.");
-      log("Keine Verbindung zur PS4 hergestellt.");
-
-      document.getElementById("status").textContent =
-        "SIMULATION ABGESCHLOSSEN";
-
-      document.getElementById("start").disabled = false;
-    }
-  }, 350);
-}
-
-function resetDemo() {
-  clearInterval(timer);
-  clearTimeout(bootTimer);
-
-  running = false;
-
-  document.getElementById("bootScreen").style.display = "none";
-  document.getElementById("progress").style.width = "0%";
-  document.getElementById("status").textContent =
-    "WARTET AUF START";
-
-  document.getElementById("terminal").innerHTML =
-    "PS4 UNLOCK TERMINAL v2.0<br>System bereit.";
-
-  document.getElementById("start").disabled = false;
-}
-
-function openFullscreen() {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen?.();
-  } else {
-    document.exitFullscreen?.();
+  if(progress>=100){
+   clearInterval(timer);
+   running=false;
+   terminal.innerHTML+="<br>&gt; DEMO ERFOLGREICH BEENDET.";
+   terminal.innerHTML+="<br>&gt; Keine Verbindung zur PS4 hergestellt.";
+   document.getElementById("status").textContent="SIMULATION ABGESCHLOSSEN";
   }
+ },350);
 }
+
+function resetDemo(){
+ clearInterval(timer);
+ running=false;
+ document.getElementById("progress").style.width="0%";
+ document.getElementById("status").textContent="Bereit";
+ document.getElementById("terminal").innerHTML=
+ "PS4 UNLOCK TERMINAL 3.0<br>Bereit für Simulation...";
+}
+
+function openFullscreen(){
+ if(!document.fullscreenElement){
+  document.documentElement.requestFullscreen?.();
+ }else{
+  document.exitFullscreen?.();
+ }
+}
+
+function toggleSound(){
+ soundEnabled=!soundEnabled;
+ alert(soundEnabled?"Sound aktiviert":"Sound deaktiviert");
+}
+
+function updateClock(){
+ document.getElementById("clock").textContent=
+ new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+setTimeout(()=>{
+ document.getElementById("boot").style.display="none";
+ document.getElementById("home").style.display="block";
+},2500);
 </script>
 
 </body>
