@@ -5,21 +5,112 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PS4 14.05 Research PoC</title>
-  
+
+<style>
+body {
+  background: #101522;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding: 15px;
+}
+
+nav a {
+  color: #58aaff;
+  text-decoration: none;
+}
+
+.panel {
+  background: #1c2940;
+  padding: 20px;
+  margin: 15px auto;
+  border-radius: 12px;
+  max-width: 550px;
+}
+
+input, button {
+  padding: 12px;
+  border: 0;
+  border-radius: 7px;
+  margin: 5px 0;
+}
+
+input {
+  width: 90%;
+}
+
+button {
+  background: #1687ff;
+  color: white;
+  cursor: pointer;
+}
+
+.result {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">Startseite</a>
+  <a href="research.html">Forschung</a>
+  <a href="poc.html">PoC-Test</a>
+  <a href="database.html">Datenbank</a>
+</nav>
+
+<h1>PS4 Research PoC</h1>
+<p>Firmware-Kompatibilitätsprüfung</p>
+
 <div class="panel">
-<h2>Automatische Firmware-Auswertung</h2>
+  <h2>Automatische Firmware-Auswertung</h2>
 
-<input id="autoFirmware" value="14.05"
-placeholder="Firmware-Version">
+  <input id="autoFirmware" value="14.05"
+  placeholder="Firmware-Version">
 
-<button onclick="analyzeFirmware()">
-Firmware analysieren
-</button>
+  <button onclick="analyzeFirmware()">
+    Firmware analysieren
+  </button>
 
-<div id="analysisResult"></div>
+  <div id="analysisResult" class="result"></div>
+</div>
+
+<div class="panel">
+  <h2>Firmware eingeben</h2>
+
+  <input id="fw" value="14.05"
+  placeholder="Firmware-Version">
+
+  <button onclick="runTests()">
+    Tests starten
+  </button>
+
+  <div id="result" class="result"></div>
+</div>
+
+<div class="panel">
+  <h2>Testumgebung</h2>
+  <p id="environment">Warte auf Test...</p>
 </div>
 
 <script>
+const knownData = {
+  "14.00": "documented",
+  "14.02": "documented",
+  "14.04": "documented",
+  "14.05": "not-confirmed"
+};
+
 function analyzeFirmware() {
   const fw = document.getElementById("autoFirmware").value.trim();
   const result = document.getElementById("analysisResult");
@@ -33,7 +124,7 @@ function analyzeFirmware() {
 
   if (documented.includes(fw)) {
     result.textContent =
-      "Öffentliche Exploit-Forschung dokumentiert. Kein vollständiger Jailbreak garantiert.";
+      "Öffentlich dokumentierte Forschung. Kein vollständiger Jailbreak garantiert.";
   } else if (fw === "14.05") {
     result.textContent =
       "Firmware 14.05: Kein öffentlich bestätigter vollständiger Jailbreak.";
@@ -42,67 +133,6 @@ function analyzeFirmware() {
       "Keine geprüften Daten für diese Version vorhanden.";
   }
 }
-</script>
-
-<style>
-body {
-  <nav style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:15px;">
-<a href="index.html">Startseite</a>
-<a href="research.html">Forschung</a>
-<a href="poc.html">PoC-Test</a>
-<a href="database.html">Datenbank</a>
-</nav>
-  background:#101522;
-  color:white;
-  font-family:Arial,sans-serif;
-  padding:20px;
-}
-.panel {
-  background:#1c2940;
-  padding:20px;
-  margin:15px auto;
-  border-radius:12px;
-  max-width:550px;
-}
-input,button {
-  padding:12px;
-  border:0;
-  border-radius:7px;
-  margin:5px 0;
-}
-input { width:90%; }
-button {
-  background:#1687ff;
-  color:white;
-  cursor:pointer;
-}
-.result { line-height:1.8; }
-</style>
-</head>
-<body>
-
-<h1>PS4 Research PoC</h1>
-<p>Firmware-Kompatibilitätsprüfung</p>
-
-<div class="panel">
-<h2>Firmware eingeben</h2>
-<input id="fw" value="14.05">
-<button onclick="runTests()">Tests starten</button>
-<div id="result" class="result"></div>
-</div>
-
-<div class="panel">
-<h2>Testumgebung</h2>
-<p id="environment">Warte auf Test...</p>
-</div>
-
-<script>
-const knownData = {
-  "14.00": "documented",
-  "14.02": "documented",
-  "14.04": "documented",
-  "14.05": "not-confirmed"
-};
 
 function runTests() {
   const fw = document.getElementById("fw").value.trim();
@@ -110,18 +140,20 @@ function runTests() {
   const environment = document.getElementById("environment");
 
   const valid = /^\d+\.\d+$/.test(fw);
-  const known = Object.hasOwn(knownData, fw);
+  const known = Object.prototype.hasOwnProperty.call(knownData, fw);
 
   let status = "unknown";
 
-  if (valid && known) status = knownData[fw];
+  if (valid && known) {
+    status = knownData[fw];
+  }
 
   let message = "";
 
   if (!valid) {
     message = "Ungültige Firmware-Eingabe.";
   } else if (status === "documented") {
-    message = "Öffentlich dokumentierte Exploit-Unterstützung. Kein Hardwaretest.";
+    message = "Öffentlich dokumentierte Forschung. Kein Hardwaretest.";
   } else if (status === "not-confirmed") {
     message = "Kein öffentlich bestätigter Exploit für diese Firmware.";
   } else {
@@ -130,17 +162,15 @@ function runTests() {
 
   result.innerHTML =
     "<p>Firmware: " + fw + "</p>" +
-    "<p>Status: " +
-    (status === "documented"
-      ? "Öffentlich dokumentierte Forschung"
-      : status === "not-confirmed"
-      ? "Nicht öffentlich bestätigt"
-      : "Keine geprüften Daten vorhanden")
-    + "</p>" +
+    "<p>Status: " + message + "</p>" +
     "<p>Kompatibilitätsprüfung: " +
-    (known ? "Datensatz gefunden" : "Kein Datensatz gefunden")
-    + "</p>";
+    (valid && known ? "Datensatz gefunden" : "Kein Datensatz gefunden") +
+    "</p>";
 
   environment.textContent =
     "PoC abgeschlossen. Keine Verbindung zur PS4 hergestellt.";
 }
+</script>
+
+</body>
+</html>
