@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS4 Exploit Research</title>
+<style>
+body {
+  background: #101522;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 25px;
+}
+.panel {
+  background: #1c2940;
+  padding: 22px;
+  border-radius: 14px;
+  max-width: 500px;
+  margin: 30px auto;
+}
+button {
+  background: #1687ff;
+  color: white;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+.status {
+  color: #ffd166;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<h1>PS4 Exploit Research</h1>
+<div class="panel">
+  <h2>PS4 Slim</h2>
+  <p>Firmware: <strong>14.05</strong></p>
+  <p>Projekt: Eigene Exploit-Forschung</p>
+  <button onclick="checkStatus()">Forschungsstatus prüfen</button>
+  <p class="status" id="status">Bereit für Tests</p>
+</div>
+<script>
+function checkStatus() {
+  document.getElementById("status").textContent =
+    "Forschungsumgebung aktiv – noch kein Exploit implementiert.";
+}
+</script>
+</body>
+</html>
